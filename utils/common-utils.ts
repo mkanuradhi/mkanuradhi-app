@@ -21,8 +21,12 @@ export const truncateText = (text: string, maxLength: number = 100, appendEllips
 
 export const getFormattedDate = (locale: string, dateTime: Date) => {
   if (!dateTime) return "";
+
+  const date = dateTime instanceof Date ? dateTime : new Date(dateTime);
+  if (isNaN(date.getTime())) return "";
+
   if (locale === LANG_SI) {
-    return `${dateTime.getFullYear()} ${SI_MONTHS[dateTime.getMonth()]} ${dateTime.getDate()}`;
+    return `${date.getFullYear()} ${SI_MONTHS[date.getMonth()]} ${date.getDate()}`;
   }
   return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
