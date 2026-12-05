@@ -13,4 +13,6 @@ export const BOOKS_PATH = '/books';
 export const LOCALIZED_BOOKS_PATH = '/books/localized';
 export const MEDIA_CONTRIBUTIONS_PATH = '/media-contributions';
 export const LOCALIZED_MEDIA_CONTRIBUTIONS_PATH = '/media-contributions/localized';
+export const EXPERIENCES_PATH = '/experiences';
+export const LOCALIZED_EXPERIENCES_PATH = '/experiences/localized';
 export const STATS_PATH = '/stats';

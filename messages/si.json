@@ -640,6 +640,17 @@
         "EditOutletImage": {
           "title": "මාධ්‍යය රූපය සංස්කරණය"
         }
+      },
+      "Experience": {
+        "pageTitle": "අත්දැකීම් පුවරුව",
+        "title": "අත්දැකීම්",
+        "addNew": "නව අත්දැකීමක් එක් කරන්න",
+        "New": {
+          "title": "නව අත්දැකීමක් එක් කිරීම"
+        },
+        "Edit": {
+          "title": "අත්දැකීම සංස්කරණය"
+        }
       }
     },
     "Visualizations": {
@@ -2624,7 +2635,7 @@
       "deactivate": "අක්‍රිය කරන්න",
       "delete": "මකන්න",
       "deleteModalTitle": "මකා දැමීම තහවුරු කිරීම",
-      "deleteModalMessage": "ඔබට මාධ්‍ය දායකත්වය මකා දැමීමට අවශ්‍ය බව විශ්වාසද: <strong>title</strong>?",
+      "deleteModalMessage": "ඔබට, <strong>title</strong> මාධ්‍ය දායකත්වය මකා දැමීමට අවශ්‍ය බව විශ්වාසද?",
       "deleteModalCancel": "නැත",
       "deleteModalAccept": "ඔව්, මකන්න",
       "activateErrorTitle": "මාධ්‍ය දායකත්වය සක්‍රිය කළ නොහැක",
@@ -2982,6 +2993,64 @@
       "copy": "පිටපත් කරන්න",
       "copied": "පිටපත් කර ඇත",
       "copyToClipboard": "ක්ලිප්බෝඩ් එකට පිටපත් කරන්න"
+    },
+    "NewExperienceForm": {
+      "categoryInvalid": "කරුණාකර වලංගු ප්‍රවර්ගයක් තෝරන්න.",
+      "categoryRequired": "ප්‍රවර්ගය අවශ්‍ය වේ.",
+
+      "positionEnRequired": "තනතුර (ඉංග්‍රීසි) අවශ්‍ය වේ.",
+      "positionEnTooLong": "තනතුර (ඉංග්‍රීසි) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+      "positionSiTooLong": "තනතුර (සිංහල) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+
+      "organizationEnRequired": "ආයතනය (ඉංග්‍රීසි) අවශ්‍ය වේ.",
+      "organizationEnTooLong": "ආයතනය (ඉංග්‍රීසි) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+      "organizationSiTooLong": "ආයතනය (සිංහල) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+
+      "contextEnTooLong": "සන්දර්භය (ඉංග්‍රීසි) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+      "contextSiTooLong": "සන්දර්භය (සිංහල) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+
+      "descriptionEnTooLong": "විස්තරය (ඉංග්‍රීසි) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+      "descriptionSiTooLong": "විස්තරය (සිංහල) අක්ෂර {max} නොඉක්මවිය යුතුය.",
+
+      "precisionInvalid": "කරුණාකර වලංගු දින නිරවද්‍යතාවයක් තෝරන්න.",
+      "precisionRequired": "දින නිරවද්‍යතාවය අවශ්‍ය වේ.",
+
+      "periodStartRequired": "ආරම්භක දිනය අවශ්‍ය වේ.",
+      "periodStartInvalid": "ආරම්භක දිනය වලංගු නොවේ. YYYY, YYYY-MM හෝ YYYY-MM-DD ආකෘතිය භාවිතා කරන්න.",
+      "periodStartPrecisionMismatch": "ආරම්භක දිනය තෝරාගත් නිරවද්‍යතාවයට ගැළපෙන්නේ නැත.",
+
+      "periodEndInvalid": "අවසන් දිනය වලංගු නොවේ. YYYY, YYYY-MM හෝ YYYY-MM-DD ආකෘතිය භාවිතා කරන්න.",
+      "periodEndPrecisionMismatch": "අවසන් දිනය, ආරම්භක දිනයට සමාන නිරවද්‍යතාවයකින් තිබිය යුතුය.",
+      "periodEndNotAllowedWhenOngoing": "තවමත් පවතින අයිතමයකට අවසන් දිනයක් තිබිය නොහැක.",
+      "periodEndBeforeStart": "අවසන් දිනය ආරම්භක දිනයට පෙර විය නොහැක.",
+
+      "urlMustBeHttp": "http සහ https සබැඳි සඳහා පමණක් අවසර දෙනු ලැබේ."
+    },
+    "ExperiencesTable": {
+      "failExperiences": "අත්දැකීම් පූරණය කිරීමට අපොහොසත් විය",
+      "noExperiences": "ප්‍රදර්ශනය කිරීමට අත්දැකීම් නොමැත",
+      "refreshExperiences": "අත්දැකීම් නැවුම් කරමින්...",
+      "experiences": "අත්දැකීම්"
+    },
+    "ExperienceOptionsCard": {
+      "featured": "විශේෂිත",
+      "edit": "සංස්කරණය",
+      "activate": "සක්‍රිය කරන්න",
+      "deactivate": "අක්‍රිය කරන්න",
+      "delete": "මකන්න",
+      "deleteModalTitle": "මකා දැමීම තහවුරු කිරීම",
+      "deleteModalMessage": "ඔබට, <strong>title</strong> අත්දැකීම මකා දැමීමට අවශ්‍ය බව විශ්වාසද?",
+      "deleteModalCancel": "නැත",
+      "deleteModalAccept": "ඔව්, මකන්න",
+      "activateErrorTitle": "අත්දැකීම සක්‍රිය කළ නොහැක",
+      "deactivateErrorTitle": "අත්දැකීම අක්‍රිය කළ නොහැක",
+      "deleteErrorTitle": "අත්දැකීම මකා දැමිය නොහැක",
+      "present": "වර්තමානය",
+      "categories": {
+        "academic": "අධ්‍යයන",
+        "administrative": "පරිපාලන",
+        "professional": "වෘත්තීය ක්‍රියාකාරකම්"
+      }
     }
   },
   "contexts": {
@@ -2995,6 +3064,7 @@
       "awards": "සම්මාන",
       "books": "පොත්",
       "media-contributions": "මාධ්‍ය දායකත්වයන්",
+      "experience": "අත්දැකීම්",
       "studentCourses": "ශිෂ්‍ය පාඨමාලා"
     }
   },

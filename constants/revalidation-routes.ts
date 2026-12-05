@@ -21,3 +21,9 @@ export const getMediaContributionRoutes = (path?: string): string[] => {
     return path ? `/${locale}/media-contributions/${path}` : `/${locale}/media-contributions`;
   });
 };
+
+export const getExperienceRoutes = (path?: string): string[] => {
+  return routing.locales.map((locale) => {
+    return path ? `/${locale}/experiences/${path}` : `/${locale}/experiences`;
+  });
+};

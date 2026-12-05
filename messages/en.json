@@ -640,6 +640,17 @@
         "EditOutletImage": {
           "title": "Edit Outlet Image"
         }
+      },
+      "Experience": {
+        "pageTitle": "Experience Dashboard",
+        "title": "Experience",
+        "addNew": "Add New Experience",
+        "New": {
+          "title": "Add New Experience"
+        },
+        "Edit": {
+          "title": "Edit Experience"
+        }
       }
     },
     "Visualizations": {
@@ -2982,6 +2993,64 @@
       "copy": "Copy",
       "copied": "Copied",
       "copyToClipboard": "Copy to clipboard"
+    },
+    "NewExperienceForm": {
+      "categoryInvalid": "Please select a valid category.",
+      "categoryRequired": "Category is required.",
+
+      "positionEnRequired": "Position (English) is required.",
+      "positionEnTooLong": "Position (English) must be at most {max} characters.",
+      "positionSiTooLong": "Position (Sinhala) must be at most {max} characters.",
+
+      "organizationEnRequired": "Organization (English) is required.",
+      "organizationEnTooLong": "Organization (English) must be at most {max} characters.",
+      "organizationSiTooLong": "Organization (Sinhala) must be at most {max} characters.",
+
+      "contextEnTooLong": "Context (English) must be at most {max} characters.",
+      "contextSiTooLong": "Context (Sinhala) must be at most {max} characters.",
+
+      "descriptionEnTooLong": "Description (English) must be at most {max} characters.",
+      "descriptionSiTooLong": "Description (Sinhala) must be at most {max} characters.",
+
+      "precisionInvalid": "Please select a valid date precision.",
+      "precisionRequired": "Date precision is required.",
+
+      "periodStartRequired": "Start date is required.",
+      "periodStartInvalid": "Invalid start date. Use YYYY, YYYY-MM or YYYY-MM-DD.",
+      "periodStartPrecisionMismatch": "Start date does not match the selected precision.",
+
+      "periodEndInvalid": "Invalid end date. Use YYYY, YYYY-MM or YYYY-MM-DD.",
+      "periodEndPrecisionMismatch": "End date must use the same precision as the start date.",
+      "periodEndNotAllowedWhenOngoing": "An ongoing item cannot have an end date.",
+      "periodEndBeforeStart": "End date cannot be before the start date.",
+
+      "urlMustBeHttp": "Only http and https links are allowed."
+    },
+    "ExperiencesTable": {
+      "failExperiences": "Failed to load experiences",
+      "noExperiences": "No experiences to display",
+      "refreshExperiences": "Refreshing experiences...",
+      "experiences": "experiences"
+    },
+    "ExperienceOptionsCard": {
+      "featured": "Featured",
+      "edit": "Edit",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "delete": "Delete",
+      "deleteModalTitle": "Confirm Delete",
+      "deleteModalMessage": "Are you sure you want to delete the experience: <strong>title</strong>?",
+      "deleteModalCancel": "No",
+      "deleteModalAccept": "Yes, Delete",
+      "activateErrorTitle": "Cannot activate the experience",
+      "deactivateErrorTitle": "Cannot deactivate the experience",
+      "deleteErrorTitle": "Cannot delete the experience",
+      "present": "Present",
+      "categories": {
+        "academic": "Academic",
+        "administrative": "Administrative",
+        "professional": "Professional Activities"
+      }
     }
   },
   "contexts": {
@@ -2995,6 +3064,7 @@
       "awards": "Awards",
       "books": "Books",
       "media-contributions": "Media Contributions",
+      "experience": "Experience",
       "studentCourses": "Student Courses"
     }
   },
