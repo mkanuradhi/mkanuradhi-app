@@ -1,5 +1,5 @@
 import { getExperienceRoutes } from "@/constants/revalidation-routes";
-import { CreateExperienceDto, UpdateExperienceDto } from "@/dtos/experience-dto";
+import { BulkCreateExperienceDto, CreateExperienceDto, UpdateExperienceDto } from "@/dtos/experience-dto";
 import DocumentStatus from "@/enums/document-status";
 import { ApiError } from "@/errors/api-error";
 import Experience, { BulkCreateExperienceResponse, LocalizedExperience } from "@/interfaces/i-experience";
@@ -77,10 +77,10 @@ export const useCreateBulkExperiencesMutation = () => {
   const queryClient = useQueryClient();
   const { getToken } = useAuth();
 
-  return useMutation<BulkCreateExperienceResponse, ApiError, { items: unknown[]; dryRun: boolean }>({
-    mutationFn: async ({ items, dryRun }) => {
+  return useMutation<BulkCreateExperienceResponse, ApiError, BulkCreateExperienceDto>({
+    mutationFn: async (bulkCreateExperienceDto: BulkCreateExperienceDto) => {
       const token = (await getToken()) ?? '';
-      return createBulkExperiences(items, dryRun, token);
+      return createBulkExperiences(bulkCreateExperienceDto, token);
     },
 
     onSuccess: async (result) => {

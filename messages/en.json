@@ -645,8 +645,12 @@
         "pageTitle": "Experience Dashboard",
         "title": "Experience",
         "addNew": "Add New Experience",
+        "addNewBulk": "Add Experiences in Bulk",
         "New": {
-          "title": "Add New Experience"
+          "title": "Add New Experience",
+          "Bulk": {
+            "title": "Add Experiences in Bulk"
+          }
         },
         "Edit": {
           "title": "Edit Experience"
@@ -3025,6 +3029,30 @@
       "periodEndBeforeStart": "End date cannot be before the start date.",
 
       "urlMustBeHttp": "Only http and https links are allowed."
+    },
+    "NewBulkExperienceForm": {
+      "idle": "Drag and drop a .json file here, or click to select",
+      "active": "Drop the file here",
+      "fileRejectionTitle": "File rejected",
+      "errors": {
+        "invalidJson": "This file is not valid JSON.",
+        "notArray": "Expected an array of experiences (or an object with an \"items\" array).",
+        "empty": "The file contains no experiences.",
+        "readFailed": "Could not read the file."
+      },
+      "itemCount": "{count, plural, one {# item} other {# items}}",
+      "clear": "Clear",
+      "preview": "Preview",
+      "import": "Import",
+      "previewTitle": "Preview (nothing saved)",
+      "importTitle": "Import complete",
+      "formatTitle": "Expected file format",
+      "formatIntro": "Upload a .json file containing an array of experiences, like the example below.",
+      "formatRequired": "Required: category, position, organization, description, periodStart, precision, ongoing, featured.",
+      "formatOptional": "Optional: context, periodEnd, sourceUrl.",
+      "formatCategory": "category: {values}",
+      "formatPrecision": "precision: {values}",
+      "downloadTemplate": "Download template"
     },
     "ExperiencesTable": {
       "failExperiences": "Failed to load experiences",

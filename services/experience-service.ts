@@ -1,5 +1,5 @@
 import { API_BASE_URL, EXPERIENCES_PATH, LOCALIZED_EXPERIENCES_PATH } from "@/constants/api-paths";
-import { ActivationExperienceDto, CreateExperienceDto, UpdateExperienceDto } from "@/dtos/experience-dto";
+import { ActivationExperienceDto, BulkCreateExperienceDto, CreateExperienceDto, UpdateExperienceDto } from "@/dtos/experience-dto";
 import DocumentStatus from "@/enums/document-status";
 import { handleApiError } from "@/errors/api-error-handler";
 import Experience, { BulkCreateExperienceResponse, LocalizedExperience } from "@/interfaces/i-experience";
@@ -63,14 +63,13 @@ export const createExperience = async (
 };
 
 export const createBulkExperiences = async (
-  experienceDtos: unknown[],
-  dryRun: boolean,
+  bulkCreateExperienceDto: BulkCreateExperienceDto,
   token: string
 ): Promise<BulkCreateExperienceResponse> => {
   try {
     const response = await axios.post<BulkCreateExperienceResponse>(
       `${API_BASE_URL}${EXPERIENCES_PATH}/bulk`,
-      { items: experienceDtos, dryRun },
+      bulkCreateExperienceDto,
       buildHeaders(token)
     );
     return response.data;

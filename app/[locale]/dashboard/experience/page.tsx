@@ -2,8 +2,6 @@ import React from 'react';
 import { getTranslations } from 'next-intl/server';
 import { Button, Col, Row } from 'react-bootstrap';
 import { Link } from '@/i18n/routing';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus } from '@fortawesome/free-solid-svg-icons';
 import { auth } from "@clerk/nextjs/server";
 import ExperiencesTable from '@/components/experiences-table';
 import { getExperiences } from '@/services/experience-service';
@@ -38,11 +36,11 @@ const ExperiencesPage = async ({ params }: { params: { locale: string } }) => {
           <h1>{t('title')}</h1>
         </Col>
       </Row>
-      <Row>
+      <Row className="mb-2">
         <Col>
           <Link href={`/dashboard/experience/new/bulk`}>
             <Button>
-              <FontAwesomeIcon icon={faPlus} className="me-2" aria-hidden="true" />{ t('addNew') }
+              <i className="bi bi-collection me-3"></i>{ t('addNewBulk') }
             </Button>
           </Link>
         </Col>
