@@ -3052,7 +3052,8 @@
       "formatOptional": "විකල්ප ක්ෂේත්‍ර: context, periodEnd, sourceUrl.",
       "formatCategory": "category: {values}",
       "formatPrecision": "precision: {values}",
-      "downloadTemplate": "ආකෘති ගොනුව බාගත කරන්න"
+      "downloadTemplate": "ආකෘති ගොනුව බාගත කරන්න",
+      "cancel": "අවලංගු කරන්න"
     },
     "ExperiencesTable": {
       "failExperiences": "අත්දැකීම් පූරණය කිරීමට අපොහොසත් විය",

@@ -78,7 +78,7 @@ const ExperienceOptionsCard: React.FC<ExperienceOptionsCardProps> = ({experience
               </div>
             </Col>
 
-            {/* Right: same content as the public card */}
+            {/* Right: English content */}
             <Col xs={12} md={8} lg={9}>
               <div className="d-flex align-items-center gap-2">
                 <h5 className="experience-position mb-0">{experience.position.en}</h5>
@@ -86,17 +86,18 @@ const ExperienceOptionsCard: React.FC<ExperienceOptionsCardProps> = ({experience
                   <FontAwesomeIcon icon={faStar} className="text-warning" title={t('featured')} aria-label={t('featured')} />
                 )}
               </div>
-              <div className="text-body-secondary small mt-1">
-                {[experience.organization.en, experience.context?.en].filter(Boolean).join(' · ')}
+              <div className="small mt-1">
+                {experience.context?.en && <span className="text-body-secondary">{experience.context.en} · </span>}
+                <span className="fw-medium">{experience.organization.en}</span>
               </div>
-              {experience.description?.en && <p className="small mb-0 mt-2 experience-description">{experience.description.en}</p>}
+              {experience.description?.en && <p className="mb-0 mt-2 experience-description">{experience.description.en}</p>}
               {experience.sourceUrl && (
                 <GlowLink href={experience.sourceUrl} newTab={true} withArrow={true}>{experience.sourceUrl}</GlowLink>
               )}
             </Col>
           </Row>
           <Row className="py-4">
-            {/* Right: same content as the public card */}
+            {/* Right: Sinhala content */}
             <Col xs={12} md={{ span: 8, offset: 4 }} lg={{ span: 9, offset: 3 }}>
               <div className="d-flex align-items-center gap-2">
                 <h5 className="experience-position mb-0">{experience.position.si}</h5>
@@ -104,10 +105,11 @@ const ExperienceOptionsCard: React.FC<ExperienceOptionsCardProps> = ({experience
                   <FontAwesomeIcon icon={faStar} className="text-warning" title={t('featured')} aria-label={t('featured')} />
                 )}
               </div>
-              <div className="text-body-secondary small mt-1">
-                {[experience.organization.si, experience.context?.si].filter(Boolean).join(' · ')}
+              <div className="small mt-1">
+                {experience.context?.si && <span className="text-body-secondary">{experience.context.si} · </span>}
+                <span className="fw-medium">{experience.organization.si}</span>
               </div>
-              {experience.description?.si && <p className="small mb-0 mt-2 experience-description">{experience.description.si}</p>}
+              {experience.description?.si && <p className="mb-0 mt-2 experience-description">{experience.description.si}</p>}
               {experience.sourceUrl && (
                 <GlowLink href={experience.sourceUrl} newTab={true} withArrow={true}>{experience.sourceUrl}</GlowLink>
               )}

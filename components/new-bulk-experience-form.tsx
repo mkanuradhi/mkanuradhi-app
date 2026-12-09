@@ -7,9 +7,10 @@ import { useCreateBulkExperiencesMutation } from "@/hooks/use-experiences";
 import { useFileUpload } from "@/hooks/use-file-upload";
 import { Accordion, Alert, Button, Spinner } from "react-bootstrap";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faDownload, faEye, faFileImport } from "@fortawesome/free-solid-svg-icons";
+import { faDownload } from "@fortawesome/free-solid-svg-icons";
 import { EXPERIENCE_CATEGORIES } from "@/enums/experience-enums";
 import { DATE_PRECISIONS } from "@/enums/common-enums";
+import { useRouter } from "@/i18n/routing";
 
 const baseTPath = 'components.NewBulkExperienceForm';
 const MAX_FILE_SIZE = 1024 * 1024; // 1 MB
@@ -34,15 +35,27 @@ const parseItems = (text: string): ParseResult => {
 const TEMPLATE_ITEMS = [
   {
     category: EXPERIENCE_CATEGORIES[0],
-    position:     { en: "Senior Lecturer", si: "ජ්‍යෙෂ්ඨ කථිකාචාර්ය" },
-    organization: { en: "University of Example", si: "උදාහරණ විශ්වවිද්‍යාලය" },
-    context:      { en: "Department of Computer Science", si: "පරිගණක විද්‍යා දෙපාර්තමේන්තුව" },
-    description:  { en: "Short description.", si: "කෙටි විස්තරයක්." },
+    position:     {
+      en: "Coordinator",
+      si: "සම්බන්ධීකාරක"
+    },
+    context:      {
+      en: "Strategic Development Committee, Faculty of Management",
+      si: "උපායමාර්ගික සංවර්ධන කමිටුව, කළමනාකරණ පීඨය"
+    },
+    organization: { 
+      en: "University of Example",
+      si: "ආදර්ශ විශ්වවිද්‍යාලය"
+    },
+    description:  {
+      en: "Develop, review, and monitor strategic plans and initiatives to support the faculty's academic excellence, institutional growth, and long-term sustainability.",
+      si: "පීඨයේ අධ්‍යයන විශිෂ්ටත්වය, සංවර්ධනය සහ දිගුකාලීන තිරසාරභාවය ප්‍රවර්ධනය කිරීමට උපායමාර්ගික වැඩසටහන් සකස් කිරීම, සමාලෝචනය කිරීම සහ ඒවායේ ප්‍රගතිය අධීක්ෂණය කිරීම."
+    },
     periodStart: "2018-03",
     periodEnd:   "2023-12",
     precision:   DATE_PRECISIONS[1],
     ongoing:     false,
-    sourceUrl:   "https://example.com",
+    sourceUrl:   "https://example.com/experience/coordinator",
     featured:    false,
   },
 ];
@@ -65,6 +78,7 @@ interface NewBulkExperienceFormProps {
 
 const NewBulkExperienceForm: FC<NewBulkExperienceFormProps> = ({ onSuccess }) => {
   const t = useTranslations(baseTPath);
+  const router = useRouter();
   const { mutate, isPending, error, reset: resetMutation, variables } = useCreateBulkExperiencesMutation();
 
   const isPreviewing = isPending && variables?.dryRun === true;
@@ -228,23 +242,30 @@ const NewBulkExperienceForm: FC<NewBulkExperienceFormProps> = ({ onSuccess }) =>
       )}
 
       {/* Actions */}
-      <div className="d-flex gap-2">
-        <Button variant="outline-primary" onClick={() => run(true)} disabled={!items || isPending}>
-          {isPreviewing ? (
-            <Spinner size="sm" className="me-2" />
-          ) : (
-            <FontAwesomeIcon icon={faEye} className="me-2" />
-          )}
-          {t('preview')}
-        </Button>
-        <Button variant="success" onClick={() => run(false)} disabled={!canImport}>
-          {isImporting ? (
-            <Spinner size="sm" className="me-2" />
-          ) : (
-            <FontAwesomeIcon icon={faFileImport} className="me-2" />
-          )}
-          {t('import')}
-        </Button>
+      <div className="d-flex justify-content-between">
+        <div>
+          <Button variant="secondary" type="button" onClick={() => router.push('/dashboard/experience')}>
+            <i className="bi bi-x me-1"></i> {t('cancel')}
+          </Button>
+        </div>
+        <div className="d-flex gap-3">
+          <Button variant="outline-primary" onClick={() => run(true)} disabled={!items || isPending}>
+            {isPreviewing ? (
+              <Spinner size="sm" className="me-2" />
+            ) : (
+              <i className="bi bi-eye-fill me-2"></i>
+            )}
+            {t('preview')}
+          </Button>
+          <Button variant="success" onClick={() => run(false)} disabled={!canImport}>
+            {isImporting ? (
+              <Spinner size="sm" className="me-2" />
+            ) : (
+              <i className="bi bi-upload me-2"></i>
+            )}
+            {t('import')}
+          </Button>
+        </div>
       </div>
     </div>
   );

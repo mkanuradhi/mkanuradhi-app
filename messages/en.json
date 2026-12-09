@@ -3052,7 +3052,8 @@
       "formatOptional": "Optional: context, periodEnd, sourceUrl.",
       "formatCategory": "category: {values}",
       "formatPrecision": "precision: {values}",
-      "downloadTemplate": "Download template"
+      "downloadTemplate": "Download template",
+      "cancel": "Cancel"
     },
     "ExperiencesTable": {
       "failExperiences": "Failed to load experiences",
