@@ -1,6 +1,7 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
-import { Montserrat, Noto_Sans_Sinhala } from "next/font/google";
+import localFont from "next/font/local";
+import { Montserrat } from "next/font/google";
 import { ThemeProvider } from "@/contexts/ThemeProvider";
 import NavigationBar from "@/components/NavigationBar";
 import { Footer } from "@/components/Footer";
@@ -13,7 +14,12 @@ import { routing } from "@/i18n/routing";
 import { notFound } from 'next/navigation';
 
 const montserrat = Montserrat({ subsets: ["latin"] });
-const notoSansSinhala = Noto_Sans_Sinhala({ subsets: ["sinhala", "latin"] });
+const notoSansSinhala = localFont({
+  src: "../fonts/noto-sans-sinhala/NotoSansSinhala-VariableFont.ttf",
+  weight: "100 900",
+  preload: false,
+  declarations: [{ prop: "size-adjust", value: "93%" }],
+});
 const GA_ID = `${process.env.NEXT_PUBLIC_GA_ID}`;
 
 export function generateStaticParams() {
