@@ -4,7 +4,8 @@ import {
   MAX_EXPERIENCE_TEXT_LENGTH,
   MAX_EXPERIENCE_URL_LENGTH,
 } from '@/constants/validation-vars';
-import { DATE_PRECISIONS, EXPERIENCE_CATEGORIES } from '@/enums/experience-enums';
+import { EXPERIENCE_CATEGORIES } from '@/enums/experience-enums';
+import { DATE_PRECISIONS } from '@/enums/common-enums';
 
 // "2025" | "2018-11" | "2025-10-23"  ->  date + precision, or undefined if invalid
 const parsePartialDate = (input?: string | null) => {

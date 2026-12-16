@@ -12,12 +12,12 @@ export interface CreateExperienceDto {
   context?:     LocalizedString;
   description:  LocalizedString;
 
-  periodStart:  Date;
-  periodEnd?:   Date;
+  periodStart:  string | null;
+  periodEnd?:   string | null;
   precision:    DatePrecision;
   ongoing:      boolean;
 
-  sourceUrl?:   string;
+  sourceUrl?:   string | null;
   featured:     boolean;
 }
 
