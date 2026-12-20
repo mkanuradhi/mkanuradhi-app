@@ -1,0 +1,14 @@
+.experience-options-card {
+  .experience-period {
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;    /* dates line up in the column */
+  }
+  .experience-position {
+    font-weight: 500;
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .experience-description {
+    max-width: 680px;
+  }
+}

@@ -154,3 +154,8 @@ export const MAX_MEDIA_CONTRIBUTION_URL_LENGTH         = 500;
 export const MAX_MEDIA_CONTRIBUTION_IMAGE_SIZE         = 5 * 1024 * 1024; // 5MB
 export const MAX_MEDIA_CONTRIBUTION_IMAGES             = 10;
 export const MAX_MEDIA_CONTRIBUTION_FILE_SIZE          = 15 * 1024 * 1024; // 15MB
+
+// --------------- experience ---------------
+export const MAX_EXPERIENCE_DESCRIPTION_LENGTH = 1000;
+export const MAX_EXPERIENCE_TEXT_LENGTH        = 1000;
+export const MAX_EXPERIENCE_URL_LENGTH         = 500;

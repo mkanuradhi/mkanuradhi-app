@@ -1,10 +1,16 @@
 import { LANG_SI } from "@/constants/common-vars";
+import { DatePrecision } from "@/enums/common-enums";
 import { ApiError } from "@/errors/api-error";
 import { DEFAULT_LOCALE, Locale, LocalizedString } from "@/types/locale.types";
 
 const SI_MONTHS = [
   'ජනවාරි', 'පෙබරවාරි', 'මාර්තු', 'අප්‍රේල්', 'මැයි', 'ජූනි',
   'ජූලි', 'අගෝස්තු', 'සැප්තැම්බර්', 'ඔක්තෝබර්', 'නොවැම්බර්', 'දෙසැම්බර්',
+];
+
+const SI_SHORT_MONTHS = [
+  'ජන', 'පෙබ', 'මාර්', 'අප්‍රේ', 'මැයි', 'ජූනි',
+  'ජූලි', 'අගෝ', 'සැප්', 'ඔක්', 'නොවැ', 'දෙසැ',
 ];
 
 export const truncateText = (text: string, maxLength: number = 100, appendEllipsis: boolean = true): string => {
@@ -21,8 +27,12 @@ export const truncateText = (text: string, maxLength: number = 100, appendEllips
 
 export const getFormattedDate = (locale: string, dateTime: Date) => {
   if (!dateTime) return "";
+
+  const date = dateTime instanceof Date ? dateTime : new Date(dateTime);
+  if (isNaN(date.getTime())) return "";
+
   if (locale === LANG_SI) {
-    return `${dateTime.getFullYear()} ${SI_MONTHS[dateTime.getMonth()]} ${dateTime.getDate()}`;
+    return `${date.getFullYear()} ${SI_MONTHS[date.getMonth()]} ${date.getDate()}`;
   }
   return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
@@ -212,3 +222,53 @@ export const localizeField = (field: LocalizedString | undefined, locale: Locale
   if (!field) return "";
   return field[locale] ?? field[DEFAULT_LOCALE] ?? Object.values(field).find(v => !!v) ?? '';
 };
+
+type DateInput = Date | string; // string = ISO date from the API
+
+/** One date, shown only as precisely as it is known: 2025 | Nov 2025 | 23 Oct 2025 */
+export function formatPartialDate(
+  value: DateInput,
+  precision: DatePrecision,
+  locale: string,
+): string {
+  const date = value instanceof Date ? value : new Date(value);
+  if (isNaN(date.getTime())) return '';
+
+  if (locale === LANG_SI) {
+    const year = date.getUTCFullYear();
+    if (precision === 'year') return `${year}`;
+
+    const month = SI_SHORT_MONTHS[date.getUTCMonth()];
+    if (precision === 'month') return `${year} ${month}`;
+
+    return `${year} ${month} ${date.getUTCDate()}`;
+  }
+
+  return new Intl.DateTimeFormat(locale, {
+    timeZone: 'UTC', // dates are stored as UTC
+    year: 'numeric',
+    ...(precision !== 'year' && { month: 'short' }),
+    ...(precision === 'day' && { day: 'numeric' }),
+  }).format(date);
+}
+
+interface DateRangeOptions {
+  start: DateInput;
+  end?: DateInput | null;
+  precision: DatePrecision;
+  locale: string;
+  ongoing?: boolean;          // true -> the end shows presentLabel
+  presentLabel?: string;      // translated "Present"; only used when ongoing
+  separator?: string;         // default ' — '
+}
+
+/** A date range: "2013 — 2018", "Nov 2018 — Present", or a single date when there is no end */
+export function formatDateRange({
+  start, end, precision, locale, ongoing = false, presentLabel = 'Present', separator = ' — ',
+}: DateRangeOptions): string {
+  const startText = formatPartialDate(start, precision, locale);
+  if (ongoing) return `${startText}${separator}${presentLabel}`;
+  if (!end) return startText;
+  const endText = formatPartialDate(end, precision, locale);
+  return endText === startText ? startText : `${startText}${separator}${endText}`;   // 2025 → 2025 shows once
+}

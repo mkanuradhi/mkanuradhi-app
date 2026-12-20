@@ -42,6 +42,7 @@ export const SideBarProvider: React.FC<SideBarProviderProps> = ({children}) => {
     { title: t('awards'), path: `/dashboard/awards`, info: '' },
     { title: t('books'), path: `/dashboard/books`, info: '' },
     { title: t('media-contributions'), path: `/dashboard/media-contributions`, info: '' },
+    { title: t('experience'), path: `/dashboard/experience`, info: '' },
   ];
 
   const studentLinks = [
