@@ -652,6 +652,10 @@
             "title": "Add Experiences in Bulk"
           }
         },
+        "Id": {
+          "title": "Nothing specific to show for experience ID: {experienceId}",
+          "goBack": "Go back to the <link>experience list</link> page."
+        },
         "Edit": {
           "title": "Edit Experience"
         }
@@ -2999,6 +3003,57 @@
       "copyToClipboard": "Copy to clipboard"
     },
     "NewExperienceForm": {
+      "localeTabEnTitle": "English (en)",
+      "localeTabSiTitle": "සිංහල (si)",
+
+      "cancel":     "Cancel",
+      "submit":     "Save",
+      "submitting": "Saving...",
+
+      "positionEnLabel": "Position (English)",
+      "positionEnPlaceholder": "Coordinator",
+      "positionSiLabel": "Position (Sinhala)",
+      "positionSiPlaceholder": "සම්බන්ධීකාරක",
+
+      "contextEnLabel": "Context (English)",
+      "contextEnPlaceholder": "Strategic Development Committee, Faculty of Management",
+      "contextSiLabel": "Context (Sinhala)",
+      "contextSiPlaceholder": "උපායමාර්ගික සංවර්ධන කමිටුව, කළමනාකරණ පීඨය",
+
+      "organizationEnLabel": "Organization (English)",
+      "organizationEnPlaceholder": "University of Example",
+      "organizationSiLabel": "Organization (Sinhala)",
+      "organizationSiPlaceholder": "ආදර්ශ විශ්වවිද්‍යාලය",
+
+      "descriptionEnLabel": "Description (English)",
+      "descriptionEnPlaceholder": "Develop, review, and monitor strategic plans...",
+      "descriptionEnHelp": "This will be displayed on the experience card. Cannot exceed {max} characters.",
+      "descriptionSiLabel": "Description (Sinhala)",
+      "descriptionSiPlaceholder": "සංවර්ධනය සහ දිගුකාලීන තිරසාරභාවය ප්‍රවර්ධනය කිරීමට...",
+      "descriptionSiHelp": "This will be displayed on the experience card. Cannot exceed {max} characters.",
+
+      "categoryLabel": "Category",
+      "experienceCategory": {
+        "academic": "Academic",
+        "administrative": "Administrative",
+        "professional": "Professional Activities"
+      },
+
+      "precisionLabel": "Date precision",
+      "precisionHelp": "How much of the date is known. It decides what the card shows.",
+      "precisionOptions": { "year": "Year only", "month": "Month and year", "day": "Full date" },
+      "periodStartLabel": "Start",
+      "periodEndLabel": "End",
+      "periodEndHelp": "Leave empty for a single date.",
+      "ongoingLabel": "Ongoing event (No end date)",
+      "sourceUrlLabel": "Source link",
+      "sourceUrlPlaceholder": "https://…",
+      "featuredLabel": "Featured",
+      "featuredHelp": "Highlight this item on the public page.",
+      "periodInvalid": "Enter the date in the selected format.",
+      "periodEndWithOngoing": "An ongoing item cannot have an end date.",
+      "sourceUrlInvalid": "Enter a valid http or https URL.",
+
       "categoryInvalid": "Please select a valid category.",
       "categoryRequired": "Category is required.",
 
@@ -3028,7 +3083,8 @@
       "periodEndNotAllowedWhenOngoing": "An ongoing item cannot have an end date.",
       "periodEndBeforeStart": "End date cannot be before the start date.",
 
-      "urlMustBeHttp": "Only http and https links are allowed."
+      "urlMustBeHttp": "Only http and https links are allowed.",
+      "urlMustBeValid": "Url must be a valid URL"
     },
     "NewBulkExperienceForm": {
       "idle": "Drag and drop a .json file here, or click to select",

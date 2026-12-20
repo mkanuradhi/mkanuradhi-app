@@ -652,6 +652,10 @@
             "title": "නව අත්දැකීම් සමූහයක් එක් කිරීම"
           }
         },
+        "Id": {
+          "title": "{experienceId} හැඳුනුම් අංකය සහිත අත්දැකීම සඳහා පෙන්වීමට විශේෂ යමක් නොමැත",
+          "goBack": "<link>අත්දැකීම් ලැයිස්තුව</link> පිටුවට ආපසු යන්න."
+        },
         "Edit": {
           "title": "අත්දැකීම සංස්කරණය"
         }
@@ -2999,6 +3003,57 @@
       "copyToClipboard": "ක්ලිප්බෝඩ් එකට පිටපත් කරන්න"
     },
     "NewExperienceForm": {
+      "localeTabEnTitle": "ඉංග්‍රීසි (en)",
+      "localeTabSiTitle": "සිංහල (si)",
+
+      "cancel": "අවලංගු කරන්න",
+      "submit": "සුරකින්න",
+      "submitting": "සුරකිමින් පවතී...",
+
+      "positionEnLabel": "තනතුර (ඉංග්‍රීසි)",
+      "positionEnPlaceholder": "Coordinator",
+      "positionSiLabel": "තනතුර (සිංහල)",
+      "positionSiPlaceholder": "සම්බන්ධීකාරක",
+
+      "contextEnLabel": "සන්දර්භය (ඉංග්‍රීසි)",
+      "contextEnPlaceholder": "Strategic Development Committee, Faculty of Management",
+      "contextSiLabel": "සන්දර්භය (සිංහල)",
+      "contextSiPlaceholder": "උපායමාර්ගික සංවර්ධන කමිටුව, කළමනාකරණ පීඨය",
+
+      "organizationEnLabel": "සංවිධානය (ඉංග්‍රීසි)",
+      "organizationEnPlaceholder": "University of Example",
+      "organizationSiLabel": "සංවිධානය (සිංහල)",
+      "organizationSiPlaceholder": "ආදර්ශ විශ්වවිද්‍යාලය",
+
+      "descriptionEnLabel": "විස්තරය (ඉංග්‍රීසි)",
+      "descriptionEnPlaceholder": "Develop, review, and monitor strategic plans...",
+      "descriptionEnHelp": "මෙය අත්දැකීම් කාඩ්පතෙහි (experience card) දර්ශනය වනු ඇත. අක්ෂර {max} ගණන ඉක්මවිය නොහැක.",
+      "descriptionSiLabel": "විස්තරය (සිංහල)",
+      "descriptionSiPlaceholder": "සංවර්ධනය සහ දිගුකාලීන තිරසාරභාවය ප්‍රවර්ධනය කිරීමට...",
+      "descriptionSiHelp": "මෙය අත්දැකීම් කාඩ්පතෙහි (experience card) දර්ශනය වනු ඇත. අක්ෂර {max} ගණන ඉක්මවිය නොහැක.",
+
+      "categoryLabel": "වර්ගය",
+      "experienceCategory": {
+        "academic": "ශාස්ත්‍රීය (Academic)",
+        "administrative": "පරිපාලන (Administrative)",
+        "professional": "වෘත්තීය ක්‍රියාකාරකම් (Professional Activities)"
+      },
+
+      "precisionLabel": "දින නිරවද්‍යතාවය",
+      "precisionHelp": "දිනය අවධාරණය වන පරිමාණය. එය කාඩ්පත දර්ශනය වන අංගයට නියම කරයි.",
+      "precisionOptions": { "year": "වසර only", "month": "මාස සහ වසර", "day": "පූර්ණ දිනය" },
+      "periodStartLabel": "ආරම්භක",
+      "periodEndLabel": "අවසන",
+      "periodEndHelp": "එක් දිනයක් සඳහා නම්, හිස්ව තබන්න.",
+      "ongoingLabel": "සිදු වෙමින් පවතින සිදුවීමක් (අවසන් දිනයක් නොමැත)",
+      "sourceUrlLabel": "මූලාශ්‍ර සබැඳිය",
+      "sourceUrlPlaceholder": "https://…",
+      "featuredLabel": "විශේෂිත",
+      "featuredHelp": "මෙම අයිතමය පොදු පිටුවේ ඉස්මතු වේ.",
+      "periodInvalid": "තෝරාගත් ආකෘතියෙන් දිනය ඇතුළත් කරන්න.",
+      "periodEndWithOngoing": "ක්‍රියාත්මක වෙමින් පවතින අයිතමයක් සඳහා අවසන් දිනයක් තිබිය නොහැක.",
+      "sourceUrlInvalid": "වලංගු http හෝ https URL එකක් ඇතුළත් කරන්න.",
+
       "categoryInvalid": "කරුණාකර වලංගු ප්‍රවර්ගයක් තෝරන්න.",
       "categoryRequired": "ප්‍රවර්ගය අවශ්‍ය වේ.",
 
@@ -3028,7 +3083,8 @@
       "periodEndNotAllowedWhenOngoing": "තවමත් පවතින අයිතමයකට අවසන් දිනයක් තිබිය නොහැක.",
       "periodEndBeforeStart": "අවසන් දිනය ආරම්භක දිනයට පෙර විය නොහැක.",
 
-      "urlMustBeHttp": "http සහ https සබැඳි සඳහා පමණක් අවසර දෙනු ලැබේ."
+      "urlMustBeHttp": "http සහ https සබැඳි සඳහා පමණක් අවසර දෙනු ලැබේ.",
+      "urlMustBeValid": "සබැඳිය වලංගු URL එකක් විය යුතුය."
     },
     "NewBulkExperienceForm": {
       "idle": ".json ගොනුවක් මෙතැනට ඇද දමන්න, නැතහොත් ගොනුවක් තේරීමට ක්ලික් කරන්න",

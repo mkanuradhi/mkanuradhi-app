@@ -272,3 +272,38 @@ export function formatDateRange({
   const endText = formatPartialDate(end, precision, locale);
   return endText === startText ? startText : `${startText}${separator}${endText}`;   // 2025 → 2025 shows once
 }
+
+// "2025" | "2018-11" | "2025-10-23"  ->  date + precision, or undefined if invalid
+export const parsePartialDate = (input?: string | null) => {
+  if (!input) return undefined;
+  const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(input);
+  if (!m) return undefined;
+
+  const y = Number(m[1]);
+  const mo = m[2] ? Number(m[2]) : 1;
+  const d = m[3] ? Number(m[3]) : 1;
+
+  const date = new Date(Date.UTC(y, mo - 1, d));
+  // rejects impossible dates such as 2025-02-31
+  if (date.getUTCFullYear() !== y || date.getUTCMonth() !== mo - 1 || date.getUTCDate() !== d) {
+    return undefined;
+  }
+  return { date, precision: m[3] ? 'day' : m[2] ? 'month' : 'year' };
+};
+
+/** ISO string or Date from the API -> "2018" | "2018-11" | "2018-11-23" (always UTC, same format the backend accepts) */
+export function toPartialDateString(
+  value: Date | string | null | undefined,
+  precision: DatePrecision
+): string {
+  if (!value) return '';
+  const iso = new Date(value).toISOString();
+  return iso.slice(0, precision === 'year' ? 4 : precision === 'month' ? 7 : 10);
+}
+
+/** Keeps what the user typed when the precision changes: trims it or pads it with "-01" */
+export function changeDatePrecision(value: string, precision: DatePrecision): string {
+  if (!value) return '';
+  const [y, m = '01', d = '01'] = value.split('-');
+  return precision === 'year' ? y : precision === 'month' ? `${y}-${m}` : `${y}-${m}-${d}`;
+}
