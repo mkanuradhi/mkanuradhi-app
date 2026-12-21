@@ -1,0 +1,23 @@
+.experience-group {
+  --exp-accent: #0f6b6b;
+
+  [data-bs-theme='dark'] & {
+    --exp-accent: #e3b56b;
+  }
+
+  .experience-group-count {
+    color: var(--exp-accent);
+  }
+
+  .experience-group-toggle {
+    --bs-btn-color: var(--exp-accent);
+    --bs-btn-hover-color: var(--exp-accent);
+    --bs-btn-active-color: var(--exp-accent);
+    text-decoration: none;
+    font-size: small;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
