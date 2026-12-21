@@ -94,210 +94,7 @@
       "pageDescription": "I would like to highlight the impactful work I've undertaken in the field.",
       "pageKeywords": "senior lecturer, probationary, temporary, supervisor, treasurer",
       "title": "Experience",
-      "subTitle": "Academic Journey",
-      "description": "I would like to highlight the impactful work I've undertaken in the field.",
-      "academicTitle": "Academic",
-      "academicExperiences": [
-        {
-          "post": "Senior Lecturer in Computer Science",
-          "organization": "Department of Computer Science, Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "Nov. 2018 - Present",
-          "url": "https://cs.sjp.ac.lk/academic-staff"
-        },
-        {
-          "post": "Lecturer (Probationary) in Computer Science",
-          "organization": "Department of Computer Science, Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "Jan. 2018 - Nov. 2018"
-        },
-        {
-          "post": "Lecturer (Probationary) in Computer Science",
-          "organization": "Department of Computer Science, Faculty of Computing, General Sir John Kotelawala Defence University, Sri Lanka",
-          "duration": "Nov. 2014 - Dec. 2017"
-        },
-        {
-          "post": "Temporary Lecturer in Computer Science",
-          "organization": "Department of Computer Science, Faculty of Natural Sciences, The Open University of Sri Lanka",
-          "duration": "2013 - 2014"
-        },
-        {
-          "post": "Research Supervisor - M.Sc. Program in Computer Science",
-          "organization": "Department of Computer Science, Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2020 - Present"
-        },
-        {
-          "post": "Research Supervisor - PhD Degree in Computer Science",
-          "organization": "Department of Computer Science, Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2021 - Present"
-        },
-        {
-          "post": "Research Supervisor - B.Sc. (Special) Degree in Computer Science",
-          "organization": "Department of Computer Science, Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2020 - Present"
-        },
-        {
-          "post": "Visiting Lecturer",
-          "organization": "Faculty of Graduate Studies, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2021 - Present"
-        },
-        {
-          "post": "PhD Research Student",
-          "organization": "Department of Computer Science, Faculty of Graduate Studies, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2013 - 2018"
-        },
-        {
-          "post": "MSc. Student (Data Science)",
-          "organization": "Faculty of Information Technology and Communication Sciences, Tampere University, Finland",
-          "duration": "2023 - 2025"
-        }
-      ],
-      "administrativeTitle": "Administrative",
-      "administrativeExperiences": [
-        {
-          "post": "Secretary",
-          "organization": "Sri Lanka Association for Artificial Intelligence (SLAAI) - 2026",
-          "duration": "2026 - Present"
-        },
-        {
-          "post": "Secretary, Research Committee",
-          "organization": "Sri Lanka Association for Artificial Intelligence (SLAAI) - 2025",
-          "duration": "2025"
-        },
-        {
-          "post": "Senior Treasurer, Student Council",
-          "organization": "Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2024 - Present"
-        },
-        {
-          "post": "Member, Quality Assurance Cell",
-          "organization": "Faculty of Graduate Studies, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2025 - Present",
-          "url": "https://www.graduate.sjp.ac.lk/qac/members/"
-        },
-        {
-          "post": "Coordinator, MSc in Data Science and AI",
-          "organization": "Faculty of Graduate Studies, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2025 - Present",
-          "url": "https://cs.sjp.ac.lk/msc_dsai/"
-        },
-        {
-          "post": "Secretary, Ethics Review Committee",
-          "organization": "Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2024 - Present"
-        },
-        {
-          "post": "Academic Advisor, Department of Computer Science",
-          "organization": "Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2024 - Present",
-          "url": "https://science.sjp.ac.lk/student-and-academic-counsellors"
-        },
-        {
-          "post": "Member, Curriculum Development Committee",
-          "organization": "B.Sc in Data Science and AI, Department of Computer Science, Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2024 - Present"
-        },
-        {
-          "post": "Senior Treasurer, Society of Computer Science",
-          "organization": "Department of Computer Science, Faculty of Applied Sciences, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2022 - 2023"
-        },
-        {
-          "post": "Member, Curriculum Development Committee",
-          "organization": "Faculty of Computing, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2021 - 2022"
-        },
-        {
-          "post": "Member of the Physical Science Study Board",
-          "organization": "Faculty of Graduate Studies, University of Sri Jayewardenepura, Sri Lanka",
-          "duration": "2021 - Present"
-        }
-      ],
-      "professionalTitle": "Professional Activities",
-      "professionalExperiences": [
-        {
-          "post": "Member",
-          "event": "Committee to set the examination paper for the recruitment to Grade II of class 2 of Sri Lanka Information and Communication Technology Service (2026)",
-          "duration": null,
-          "location": "Department of Examinations, Sri Lanka.",
-          "url": null
-        },
-        {
-          "post": "Member",
-          "event": "Committee to determine the degree qualification for recruitment to Grade III posts in the Executive Service of the Sri Lanka Scientific Service and the postgraduate qualification for promotion to Grade I (2025)",
-          "duration": null,
-          "location": "Ministry of Public Administration, Provincial Councils and Local Government, Sri Lanka.",
-          "url": null
-        },
-        {
-          "post": "Main Organizer",
-          "event": "Best Undergraduate Artificial Intelligence Project Award 2025 - Sri Lanka Association for Artificial Intelligence (SLAAI)",
-          "duration": null,
-          "location": null,
-          "url": null
-        },
-        {
-          "post": "Judge",
-          "event": "Best Undergraduate Artificial Intelligence Project Award 2025 - Sri Lanka Association for Artificial Intelligence (SLAAI)",
-          "duration": null,
-          "location": null,
-          "url": null
-        },
-        {
-          "post": "Resource Person",
-          "event": "Workshop on \"From Wheels to Thinking Machines - The story of AI\" organized by the President's College, Maharagama.",
-          "duration": "23rd October 2025",
-          "location": "President's College, Maharagama.",
-          "url": "https://www.mkanuradhi.com/en/blog/workshop-from-wheels-to-thinking-machines-the-story-of-ai"
-        },
-        {
-          "post": "Co-Chair, Publication Committee",
-          "event": "9th SLAAI - International Conference on Artificial Intelligence 2025",
-          "duration": "19th - 20th November 2025",
-          "location": "The Open University of Sri Lanka.",
-          "url": "https://slaai.lk/icai/2025/"
-        },
-        {
-          "post": "Judge",
-          "event": "FUTURUM 2.0 - AI Competition Finals, 11th Uni-In Alliance Research Symposium 2025",
-          "duration": "27th August 2025",
-          "location": "University of Sri Jayewardenepura, Sri Lanka.",
-          "url": null
-        },
-        {
-          "post": "Resource Person",
-          "event": "Workshop on ERC Application Procedure, organized by the Ethics Review Committee, Faculty of Applied Sciences (ERC-FAS)",
-          "duration": "31st July 2025",
-          "location": "University of Sri Jayewardenepura, Sri Lanka.",
-          "url": null
-        },
-        {
-          "post": "Session Chair",
-          "event": "11th International Conference on Multidisciplinary Approaches, 2025, Engineering, Physical Sciences, Technological Innovation track",
-          "duration": "3rd April 2025",
-          "location": "University of Sri Jayewardenepura, Sri Lanka.",
-          "url": null
-        },
-        {
-          "post": "Resource Person, Curriculum Development Workshop",
-          "event": "Integrating Data Science and Business Economics, organized by the Department of Business Economics, Faculty of Management Studies and Commerce",
-          "duration": "17th January 2025",
-          "location": "University of Sri Jayewardenepura, Sri Lanka.",
-          "url": null
-        },
-        {
-          "post": "Co-Chair, Publication Committee",
-          "event": "8th SLAAI - International Conference on Artificial Intelligence 2024",
-          "duration": "18th - 19th December 2024",
-          "location": "Gen. Sir John Kotelawala Defence University, Sri Lanka.",
-          "url": "https://slaai.lk/icai/2024/"
-        },
-        {
-          "post": "Session Chair, Technical session 1 - Parallel session 2",
-          "event": "8th SLAAI - International Conference on Artificial Intelligence 2024",
-          "duration": "18th - 19th December 2024",
-          "location": "Gen. Sir John Kotelawala Defence University, Sri Lanka.",
-          "url": "https://slaai.lk/icai/2024/"
-        }
-      ]
+      "description": "I would like to highlight the impactful work I've undertaken in the field."
     },
     "Blog": {
       "pageTitle": "Blog",
@@ -3136,6 +2933,24 @@
         "administrative": "Administrative",
         "professional": "Professional Activities"
       }
+    },
+    "ExperiencesViewer": {
+      "empty": "No experiences to show yet.",
+      "categories": {
+        "academic": "Academic",
+        "administrative": "Administrative",
+        "professional": "Professional Activities",
+        "other": "Other"
+      }
+    },
+    "ExperienceGroup": {
+      "showMore": "Show {count} more",
+      "showLess": "Show less"
+    },
+    "ExperienceCard": {
+      "present": "Present",
+      "featured": "Featured",
+      "source": " Source"
     }
   },
   "contexts": {

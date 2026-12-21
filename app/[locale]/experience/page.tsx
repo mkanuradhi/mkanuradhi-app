@@ -1,38 +1,36 @@
 import React from 'react';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Col, Container, Row } from 'react-bootstrap';
-import GlowLink from '@/components/GlowLink';
+import { LANG_EN, LANG_SI } from '@/constants/common-vars';
+import { getLocalizedExperiences } from '@/services/experience-service';
+import ApiErrorAlert from '@/components/api-error-alert';
+import ExperiencesViewer from '@/components/experiences-viewer';
 
 const baseTPath = 'pages.Experience';
-export const revalidate = 604800; // cache for 1 week
+export const revalidate = 86400; // cache for 1 day
 
-interface CareerPosition {
-  post: string;
-  organization: string;
-  duration: string;
-  url: string;
-}
-
-interface ProfessionalPosition {
-  post: string;
-  event: string;
-  duration: string;
-  location: string;
-  url: string;
-}
-
-export async function generateMetadata ({ params }: { params: Promise<{locale: string}> }) {
-  const { locale } = await params;
+export async function generateMetadata ({ params }: { params: { locale: string } }) {
+  const { locale } = params;
   const t = await getTranslations({ locale, namespace: baseTPath });
 
   return {
     title: t('pageTitle'),
     description: t('pageDescription'),
     keywords: t('pageKeywords'),
+    alternates: {
+      canonical: `/${locale}/experience`,
+      languages: {
+        en: `/${LANG_EN}/experience`,
+        si: `/${LANG_SI}/experience`,
+      },
+    },
     openGraph: {
       title: t('pageTitle'),
       description: t('pageDescription'),
       type: 'website',
+      url: `/${locale}/experience`,
+      siteName: 'mkanuradhi',
+      locale: locale === LANG_SI ? 'si_LK' : 'en_US',
       images: [
         {
           url: '/images/og/mka.png',
@@ -49,20 +47,28 @@ export async function generateMetadata ({ params }: { params: Promise<{locale: s
           type: 'image/png',
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: t('pageTitle'),
+      description: t('pageDescription'),
+      images: ['/images/og/mka.png'],
     }
   };
 };
 
-const ExperiencePage = async ({ params }: { params: Promise<{locale: string}> }) => {
-  const { locale } = await params;
-  setRequestLocale(locale);
+const ExperiencePage = async () => {
+  const t = await getTranslations(baseTPath);
+  const locale = await getLocale();
 
-  const t = await getTranslations({ locale, namespace: baseTPath });
-  const messages = await getMessages({ locale }) as any;
+  let lsExperiencePaginatedResult = null;
+  let fetchError: unknown = null;
 
-  const academicCareerPositions = messages?.pages?.Experience?.academicExperiences as CareerPosition[];
-  const administrativeCareerPositions = messages?.pages?.Experience?.administrativeExperiences as CareerPosition[];
-  const professionalPositions = messages?.pages?.Experience?.professionalExperiences as ProfessionalPosition[];
+  try {
+    lsExperiencePaginatedResult = await getLocalizedExperiences(locale, 0, 100);
+  } catch (err) {
+    fetchError = err;
+  }
 
   return (
     <>
@@ -70,72 +76,17 @@ const ExperiencePage = async ({ params }: { params: Promise<{locale: string}> })
         <Container fluid="md">
           <Row className="my-4">
             <Col>
-              <h1>{t('title')}</h1>
-              <p>{t('description')}</p>
-            </Col>
-          </Row>
-          <Row className="my-4">
-            <Col>
-              <h4>{t('academicTitle')}</h4>
-              <ol>
-                {academicCareerPositions.map((position, index) => (
-                  <li key={index} className="my-3">
-                    <span><strong>{position.post}</strong></span>
-                    { position.organization && (<span>, {position.organization}</span>) }
-                    { position.duration && (<span className="ms-1">({position.duration})</span>) }
-                    { position.url && (
-                      <span className="ms-2">
-                        <GlowLink href={position.url} newTab={true} withArrow={true}>
-                          {position.url}
-                        </GlowLink>
-                      </span>
-                    ) }
-                  </li>
-                ))}
-              </ol>
-            </Col>
-          </Row>
-          <Row className="my-4">
-            <Col>
-              <h4>{t('administrativeTitle')}</h4>
-              <ol>
-                {administrativeCareerPositions.map((position, index) => (
-                  <li key={index} className="my-3">
-                    <span><strong>{position.post}</strong></span>
-                    { position.organization && (<span>, {position.organization}</span>) }
-                    { position.duration && (<span className="ms-1">({position.duration})</span>) }
-                    { position.url && (
-                      <span className="ms-2">
-                        <GlowLink href={position.url} newTab={true} withArrow={true}>
-                          {position.url}
-                        </GlowLink>
-                      </span>
-                    ) }
-                  </li>
-                ))}
-              </ol>
-            </Col>
-          </Row>
-          <Row className="my-4">
-            <Col>
-              <h4>{t('professionalTitle')}</h4>
-              <ol>
-                {professionalPositions.map((position, index) => (
-                  <li key={index} className="my-3">
-                    <span><strong>{position.post}</strong></span>
-                    { position.event && (<span>, {position.event}</span>) }
-                    { position.duration && (<span className="ms-1">({position.duration})</span>) }
-                    { position.location && (<span className="ms-1">- {position.location}</span>) }
-                    { position.url && (
-                      <span className="ms-2">
-                        <GlowLink href={position.url} newTab={true} withArrow={true}>
-                          {position.url}
-                        </GlowLink>
-                      </span>
-                    ) }
-                  </li>
-                ))}
-              </ol>
+              <section className="mb-4">
+                <h1>{t('title')}</h1>
+                <p style={{ lineHeight: 1.7 }}>{t('description')}</p>
+              </section>
+              <section>
+                {fetchError ? (
+                  <ApiErrorAlert error={fetchError} message={t('loadFailed')} />
+                ) : (
+                  <ExperiencesViewer lsExperiences={lsExperiencePaginatedResult!.items} />
+                )}
+              </section>
             </Col>
           </Row>
         </Container>

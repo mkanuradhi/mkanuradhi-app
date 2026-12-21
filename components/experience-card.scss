@@ -1,0 +1,33 @@
+.experience-card {
+  --exp-card-border: #d9d0c1;
+
+  position: relative;
+  border: 1px solid var(--exp-card-border);
+  overflow-wrap: anywhere;
+
+  [data-bs-theme='dark'] & {
+    --exp-card-border: #2c3a3f;
+  }
+
+  &.is-featured {
+    box-shadow: inset 2px 0 0 var(--exp-accent, var(--bs-primary));
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  a {
+    color: var(--exp-accent, var(--bs-link-color));
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .experience-period {
+    text-wrap: balance;
+  }
+}
