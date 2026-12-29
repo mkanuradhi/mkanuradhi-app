@@ -458,6 +458,18 @@ const BookOptionsViewer: React.FC<BookOptionsViewerProps> = ({ bookId }) => {
           </Row>
         )}
 
+        {/* Kindle Link */}
+        { book.kindleLink && (
+          <Row className="mb-3">
+            <Col>
+              <h4 className="mb-2">{t('kindleLinks')}</h4>
+              <div className="mb-1">
+                <GlowLink href={book.kindleLink} newTab withArrow>{book.kindleLink}</GlowLink>
+              </div>
+            </Col>
+          </Row>
+        )}
+
         <Row className="mb-3">
           <Col md={12}>
             <h4 className="mb-2">{t('sampleFile')}</h4>
