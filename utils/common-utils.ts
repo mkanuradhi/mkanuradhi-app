@@ -2,6 +2,7 @@ import { LANG_SI } from "@/constants/common-vars";
 import { DatePrecision } from "@/enums/common-enums";
 import { ApiError } from "@/errors/api-error";
 import { DEFAULT_LOCALE, Locale, LocalizedString } from "@/types/locale.types";
+import { compile } from 'html-to-text';
 
 const SI_MONTHS = [
   'ජනවාරි', 'පෙබරවාරි', 'මාර්තු', 'අප්‍රේල්', 'මැයි', 'ජූනි',
@@ -16,11 +17,15 @@ const SI_SHORT_MONTHS = [
 export const truncateText = (text: string, maxLength: number = 100, appendEllipsis: boolean = true): string => {
   if (!text || text.length <= maxLength) return text;
 
-  const truncated = text.slice(0, maxLength);
-  const lastSpace = truncated.lastIndexOf(' ');
+  // leave room for the ellipsis
+  const limit = appendEllipsis ? maxLength - 1 : maxLength;
 
-  const result =
-    lastSpace > 0 ? truncated.slice(0, lastSpace) : truncated;
+  // look one character further, so a word ending exactly at the limit is kept
+  const lastSpace = text.slice(0, limit + 1).lastIndexOf(' ');
+
+  const result = text
+    .slice(0, lastSpace > 0 ? lastSpace : limit)
+    .replace(/[\s,;:.\-–—]+$/, '');
 
   return appendEllipsis ? `${result}…` : result;
 };
@@ -306,4 +311,28 @@ export function changeDatePrecision(value: string, precision: DatePrecision): st
   if (!value) return '';
   const [y, m = '01', d = '01'] = value.split('-');
   return precision === 'year' ? y : precision === 'month' ? `${y}-${m}` : `${y}-${m}-${d}`;
+}
+
+const toText = compile({
+  wordwrap: false,
+  selectors: [
+    { selector: 'a', options: { ignoreHref: true } },
+    { selector: 'img', format: 'skip' },
+    { selector: 'hr', format: 'skip' },
+    { selector: 'ul', options: { itemPrefix: '' } },
+    ...['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].map((selector) => ({
+      selector,
+      options: { uppercase: false },
+    })),
+  ],
+});
+
+export function htmlToPlainText(html?: string | null): string {
+  if (!html) return '';
+  try {
+    return toText(html).replace(/\s+/g, ' ').trim();
+  } catch (error) {
+    console.error('HTML to text conversion failed', error);
+    return '';
+  }
 }

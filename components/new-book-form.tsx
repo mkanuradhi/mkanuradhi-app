@@ -52,6 +52,7 @@ const initialValues = {
   audiences:     [] as { en: string; si: string }[],
   dimensions:    { en: '', si: '' },
   buyLink:       '',
+  kindleLink:    '',
   featured:      false,
   displayOrder:  '',
   tagInput:      '', // local ui state — not sent to API
@@ -129,7 +130,8 @@ const NewBookForm: FC<NewBookFormProps> = ({ onSuccess }) => {
                      ? values.audiences.map(a => ({ en: a.en.trim(), si: a.si.trim() }))
                      : undefined,
       dimensions:   { en: values.dimensions.en.trim(), si: values.dimensions.si.trim() },
-      buyLink:       values.buyLink?.trim()     || undefined,
+      buyLink:       values.buyLink?.trim() || undefined,
+      kindleLink:    values.kindleLink?.trim() || undefined,
       featured:      values.featured,
       displayOrder:  values.displayOrder ? Number(values.displayOrder) : undefined,
     };
@@ -628,6 +630,14 @@ const NewBookForm: FC<NewBookFormProps> = ({ onSuccess }) => {
                   <Field name="buyLink" type="url" placeholder={t('buyLinkPlaceholder')} className="form-control" />
                   <BootstrapForm.Text className="text-muted">{t('buyLinkHelp')}</BootstrapForm.Text>
                   <ErrorMessage name="buyLink" component="p" className="text-danger mt-1" />
+                </BootstrapForm.Group>
+
+                {/* ---- Kindle link ------------------------------------------------ */}
+                <BootstrapForm.Group className="mb-4" controlId="formKindleLink">
+                  <BootstrapForm.Label>{t('kindleLinkLabel')}</BootstrapForm.Label>
+                  <Field name="kindleLink" type="url" placeholder={t('kindleLinkPlaceholder')} className="form-control" />
+                  <BootstrapForm.Text className="text-muted">{t('kindleLinkHelp')}</BootstrapForm.Text>
+                  <ErrorMessage name="kindleLink" component="p" className="text-danger mt-1" />
                 </BootstrapForm.Group>
 
                 <Row>

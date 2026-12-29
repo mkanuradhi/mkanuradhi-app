@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { LANG_EN, LANG_SI } from '@/constants/common-vars';
 import { getLocalizedBookByPath } from '@/services/book-service';
 import BookViewer from '@/components/book-viewer';
+import { htmlToPlainText, truncateText } from '@/utils/common-utils';
+import { Metadata } from 'next';
 
 export const revalidate = 604800; // cache for 1 week
 
@@ -14,7 +16,7 @@ interface BookPageProps {
   };
 }
 
-export async function generateMetadata ({ params }: BookPageProps) {
+export async function generateMetadata ({ params }: BookPageProps): Promise<Metadata> {
   const { locale, slug } = params;
   
   let localizedBook;
@@ -27,12 +29,17 @@ export async function generateMetadata ({ params }: BookPageProps) {
     throw error;
   }
 
+  const strippedDescription = htmlToPlainText(localizedBook.description) || htmlToPlainText(localizedBook.content);
+  const metaDescription = strippedDescription
+  ? truncateText(strippedDescription, 160, true)
+  : localizedBook.title; // last-resort fallback
+
   return {
     title: localizedBook.title,
-    description: localizedBook.description,
+    description: metaDescription,
     keywords: localizedBook.tags,
-    authors: [{ name: 'Anuradha Ariyaratne' }],
-    creator: 'Anuradha',
+    authors: [{ name: 'M K A Ariyaratne' }],
+    creator: 'M K A Ariyaratne',
     publisher: 'M K A Ariyaratne',
     alternates: {
       canonical: `/${locale}/books/${slug}`,
@@ -43,8 +50,8 @@ export async function generateMetadata ({ params }: BookPageProps) {
     },
     openGraph: {
       title: localizedBook.title,
-      description: localizedBook.subtitle,
-      type: 'article',
+      description: metaDescription,
+      type: 'book',
       siteName: 'mkanuradhi',
       locale: locale === LANG_SI ? 'si_LK' : 'en_US',
       url: `/${locale}/books/${slug}`,

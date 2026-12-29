@@ -2046,6 +2046,10 @@
       "buyLinkPlaceholder": "https://example.com/buy",
       "buyLinkHelp":        "පොත මිලදී ගත හැකි වෙබ් ලිපිනය",
 
+      "kindleLinkLabel":       "Kindle සබැඳිය",
+      "kindleLinkPlaceholder": "https://amazon.com/dp/G1XXXXXXX",
+      "kindleLinkHelp":        "මෙම පොත මාර්ගගතව කියවිය හැකි Amazon Kindle වෙබ් ලිපිනය",
+
       "pdfTeaserLabel":       "PDF පෙරදසුන් සබැඳිය",
       "pdfTeaserPlaceholder": "https://example.com/teaser.pdf",
 
@@ -2211,10 +2215,11 @@
         "LKR": "රු.",
         "USD": "ඇ.ඩොලර්"
       },
-      "links":        "සබැඳි",
+      "links":         "සබැඳි",
+      "kindleLinks":   "Kindle සබැඳිය",
       "sampleFile":    "නියැදි ගොනුව",
-      "previewImages":"පෙරදසුන්",
-      "addPreviewImages":"පෙරදසුන් එක් කරන්න",
+      "previewImages": "පෙරදසුන්",
+      "addPreviewImages": "පෙරදසුන් එක් කරන්න",
       "addSampleFile":    "සංස්කරණය",
       "activateErrorTitle":   "පොත සක්‍රිය කිරීමට අසමත් විය.",
       "deactivateErrorTitle": "පොත අක්‍රිය කිරීමට අසමත් විය.",
@@ -2378,7 +2383,8 @@
       "sampleTitle": "කුතුහලයෙන්ද?",
       "sampleSubtitle": "පිටු කීපයක් පෙරලා බලමු.",
       "viewSampleButtonLabel": "ආදර්ශය බලන්න",
-      "buyLinkButtonLabel": "මිලදී ගන්න"
+      "buyLinkButtonLabel": "මුද්‍රිත පිටපත මිලදී ගන්න",
+      "kindleLinkButtonLabel": "Kindle වෙතින් ලබා ගන්න"
     },
     "HeroSection": {
       "heroName": "අනුරාධා ආරියරත්න",

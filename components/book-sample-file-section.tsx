@@ -10,9 +10,31 @@ const baseTPath = 'components.BookViewer';
 interface BookSampleFileProps {
   sampleFileUrl: string;
   buyLink?: string;
+  kindleLink?: string;
 }
 
-const BookSampleFileSection: React.FC<BookSampleFileProps> = ({ sampleFileUrl, buyLink }) => {
+const ActionLink = ({ href, label }: { href: string; label: string }) => (
+  <Link
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="d-grid text-decoration-none"
+    style={{ flex: '1 1 15rem', maxWidth: '20rem', minWidth: 0 }}
+  >
+    <motion.div whileHover="hover" className="d-grid">
+      <GlowButton clrOne="#2a9d8f" clrTwo="#238A7D">
+        {label}
+        <motion.i
+          className="bi bi-arrow-right ms-2"
+          variants={{ hover: { x: 2 } }}
+          transition={{ type: "spring", stiffness: 300 }}
+        />
+      </GlowButton>
+    </motion.div>
+  </Link>
+);
+
+const BookSampleFileSection: React.FC<BookSampleFileProps> = ({ sampleFileUrl, buyLink, kindleLink }) => {
   const t = useTranslations(baseTPath);
 
   return (
@@ -53,43 +75,10 @@ const BookSampleFileSection: React.FC<BookSampleFileProps> = ({ sampleFileUrl, b
           </div>
         </div>
 
-        <div className="d-flex justify-content-between gap-4">
-          <Link href={sampleFileUrl} target="_blank" rel="noopener noreferrer">
-            <motion.div
-              whileHover="hover"
-              className="d-inline-block"
-            >
-              <GlowButton clrOne="#2a9d8f" clrTwo="#238A7D">
-                {t('viewSampleButtonLabel')}
-                <motion.i
-                  className="bi bi-arrow-right ms-2"
-                  variants={{
-                    hover: { x: 2 },
-                  }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                />
-              </GlowButton>
-            </motion.div>
-          </Link>
-          {buyLink && (
-            <Link href={buyLink} target="_blank" rel="noopener noreferrer">
-              <motion.div
-                whileHover="hover"
-                className="d-inline-block"
-              >
-                <GlowButton clrOne="#2a9d8f" clrTwo="#238A7D">
-                  {t('buyLinkButtonLabel')}
-                  <motion.i
-                    className="bi bi-arrow-right ms-2"
-                    variants={{
-                      hover: { x: 2 },
-                    }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                  />
-                </GlowButton>
-              </motion.div>
-            </Link>
-          )}
+        <div className="d-flex flex-wrap justify-content-center justify-content-lg-end gap-3 w-100">
+          <ActionLink href={sampleFileUrl} label={t('viewSampleButtonLabel')} />
+          {buyLink && <ActionLink href={buyLink} label={t('buyLinkButtonLabel')} />}
+          {kindleLink && <ActionLink href={kindleLink} label={t('kindleLinkButtonLabel')} />}
         </div>
 
       </div>

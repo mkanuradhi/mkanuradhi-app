@@ -45,6 +45,7 @@ export interface CreateBookDto {
   dimensions?:   LocalizedString;
 
   buyLink?:      string;
+  kindleLink?:   string;
   featured:      boolean;
   displayOrder?: number;
 }
@@ -84,7 +85,8 @@ export interface UpdateBookDto {
   dimensions?:   LocalizedString;
 
   buyLink?:       string;
-  featured:      boolean;
+  kindleLink?:    string;
+  featured:       boolean;
   displayOrder?:  number;
   previewImages?: UpdateBookPreviewImageDto[];
 

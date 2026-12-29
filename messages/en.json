@@ -2046,6 +2046,10 @@
       "buyLinkPlaceholder": "https://example.com/buy",
       "buyLinkHelp":        "URL where this book can be purchased",
 
+      "kindleLinkLabel":       "Kindle link",
+      "kindleLinkPlaceholder": "https://amazon.com/dp/G1XXXXXXX",
+      "kindleLinkHelp":        "Amazon Kindle URL where this book can be read online",
+
       "pdfTeaserLabel":       "PDF teaser URL",
       "pdfTeaserPlaceholder": "https://example.com/teaser.pdf",
 
@@ -2211,11 +2215,12 @@
         "LKR": "Rs.",
         "USD": "US$"
       },
-      "links":        "Buy Link",
+      "links":         "Buy Link",
+      "kindleLinks":   "Kindle Link",
       "sampleFile":    "Sample File",
-      "previewImages":"Preview Images",
-      "addPreviewImages":"Add Preview Images",
-      "addSampleFile":"Edit File",
+      "previewImages": "Preview Images",
+      "addPreviewImages": "Add Preview Images",
+      "addSampleFile": "Edit File",
       "activateErrorTitle":   "Failed to activate book.",
       "deactivateErrorTitle": "Failed to deactivate book.",
       "deleteErrorTitle":     "Failed to delete book.",
@@ -2378,7 +2383,8 @@
       "sampleTitle": "Curious?",
       "sampleSubtitle": "See What Awaits Inside",
       "viewSampleButtonLabel": "View sample",
-      "buyLinkButtonLabel": "Buy book"
+      "buyLinkButtonLabel": "Buy paperback",
+      "kindleLinkButtonLabel": "Get on Kindle"
     },
     "HeroSection": {
       "heroName": "Anuradha Ariyaratne",

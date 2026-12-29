@@ -104,7 +104,8 @@ const UpdateBookForm: React.FC<UpdateBookFormProps> = ({ bookId }) => {
                      ? book.audiences.map(a => ({ en: a.en ?? '', si: a.si }))
                      : undefined,
       dimensions:    book.dimensions ? { en: book.dimensions.en, si: book.dimensions.si } : { en: '', si: '' },
-      buyLink:       book.buyLink       ?? '',
+      buyLink:       book.buyLink ?? '',
+      kindleLink:    book.kindleLink ?? '',
       featured:      book.featured,
       displayOrder:  book.displayOrder  ?? '',
       previewImages: book.previewImages?.map(pi => ({
@@ -167,6 +168,7 @@ const UpdateBookForm: React.FC<UpdateBookFormProps> = ({ bookId }) => {
                      : [],
       dimensions:   values.dimensions ? { en: values.dimensions.en ?? '', si: values.dimensions.si ?? '' } : undefined,
       buyLink:      values.buyLink?.trim() || undefined,
+      kindleLink:   values.kindleLink?.trim() || undefined,
       featured:     values.featured,
       displayOrder: values.displayOrder ? Number(values.displayOrder) : undefined,
       previewImages: values.previewImages?.map(pi => ({
@@ -729,6 +731,14 @@ const UpdateBookForm: React.FC<UpdateBookFormProps> = ({ bookId }) => {
                   <Field name="buyLink" type="url" placeholder={t('buyLinkPlaceholder')} className="form-control" />
                   <BootstrapForm.Text className="text-muted">{t('buyLinkHelp')}</BootstrapForm.Text>
                   <ErrorMessage name="buyLink" component="p" className="text-danger mt-1" />
+                </BootstrapForm.Group>
+
+                {/* ── Kindle link ────────────────────────────────────────────── */}
+                <BootstrapForm.Group className="mb-4" controlId="formKindleLink">
+                  <BootstrapForm.Label>{t('kindleLinkLabel')}</BootstrapForm.Label>
+                  <Field name="kindleLink" type="url" placeholder={t('kindleLinkPlaceholder')} className="form-control" />
+                  <BootstrapForm.Text className="text-muted">{t('kindleLinkHelp')}</BootstrapForm.Text>
+                  <ErrorMessage name="kindleLink" component="p" className="text-danger mt-1" />
                 </BootstrapForm.Group>
 
                 <Row>

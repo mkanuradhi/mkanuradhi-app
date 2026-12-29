@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation';
 import { LANG_EN, LANG_SI } from '@/constants/common-vars';
 import { getLocalizedMediaContributionByPath } from '@/services/media-contribution-service';
 import MediaContributionViewer from '@/components/media-contribution-viewer';
+import { htmlToPlainText, truncateText } from '@/utils/common-utils';
+import { Metadata } from 'next';
 
 export const revalidate = 604800; // cache for 1 week
 
@@ -14,7 +16,7 @@ interface MediaContributionPageProps {
   };
 }
 
-export async function generateMetadata ({ params }: MediaContributionPageProps) {
+export async function generateMetadata ({ params }: MediaContributionPageProps): Promise<Metadata> {
   const { locale, slug } = params;
   
   let localizedMediaContribution;
@@ -27,9 +29,14 @@ export async function generateMetadata ({ params }: MediaContributionPageProps) 
     throw error;
   }
 
+  const strippedDescription = htmlToPlainText(localizedMediaContribution.description) || htmlToPlainText(localizedMediaContribution.content);
+    const metaDescription = strippedDescription
+    ? truncateText(strippedDescription, 160, true)
+    : localizedMediaContribution.title; // last-resort fallback
+
   return {
     title: localizedMediaContribution.title,
-    description: localizedMediaContribution.description,
+    description: metaDescription,
     keywords: localizedMediaContribution.topics?.join(', '),
     authors: [{ name: 'Anuradha Ariyaratne' }],
     creator: 'Anuradha',
@@ -43,7 +50,7 @@ export async function generateMetadata ({ params }: MediaContributionPageProps) 
     },
     openGraph: {
       title: localizedMediaContribution.title,
-      description: localizedMediaContribution.subtitle,
+      description: metaDescription,
       type: 'article',
       siteName: 'mkanuradhi',
       locale: locale === LANG_SI ? 'si_LK' : 'en_US',
