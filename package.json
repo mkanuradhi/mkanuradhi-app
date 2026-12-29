@@ -31,6 +31,7 @@
     "formik": "^2.4.6",
     "framer-motion": "^11.18.2",
     "html-react-parser": "^5.2.3",
+    "html-to-text": "^10.0.1",
     "next": "^14.2.28",
     "next-intl": "^3.26.5",
     "plotly.js-dist-min": "^3.3.1",
@@ -53,6 +54,7 @@
     "yup": "^1.6.1"
   },
   "devDependencies": {
+    "@types/html-to-text": "^9.0.4",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
