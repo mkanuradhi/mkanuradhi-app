@@ -2383,7 +2383,8 @@
       "sampleTitle": "කුතුහලයෙන්ද?",
       "sampleSubtitle": "පිටු කීපයක් පෙරලා බලමු.",
       "viewSampleButtonLabel": "ආදර්ශය බලන්න",
-      "buyLinkButtonLabel": "මිලදී ගන්න"
+      "buyLinkButtonLabel": "මුද්‍රිත පිටපත මිලදී ගන්න",
+      "kindleLinkButtonLabel": "Kindle වෙතින් ලබා ගන්න"
     },
     "HeroSection": {
       "heroName": "අනුරාධා ආරියරත්න",

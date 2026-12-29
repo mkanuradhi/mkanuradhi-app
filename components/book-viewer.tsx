@@ -127,9 +127,9 @@ const BookViewer: React.FC<BookViewerProps> = ({ localizedBook }) => {
                     {/* long description */}
                     <SanitizedHtml html={localizedBook.content} />
 
-                    {/* sample file and buy link */}
+                    {/* sample file, buy link and kindle link */}
                     {localizedBook.pdfTeaser && (
-                      <BookSampleFileSection sampleFileUrl={localizedBook.pdfTeaser} buyLink={localizedBook.buyLink} />
+                      <BookSampleFileSection sampleFileUrl={localizedBook.pdfTeaser} buyLink={localizedBook.buyLink} kindleLink={localizedBook.kindleLink} />
                     )}
 
                     {localizedBook.previewImages && (

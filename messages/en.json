@@ -2383,7 +2383,8 @@
       "sampleTitle": "Curious?",
       "sampleSubtitle": "See What Awaits Inside",
       "viewSampleButtonLabel": "View sample",
-      "buyLinkButtonLabel": "Buy book"
+      "buyLinkButtonLabel": "Buy paperback",
+      "kindleLinkButtonLabel": "Get on Kindle"
     },
     "HeroSection": {
       "heroName": "Anuradha Ariyaratne",
