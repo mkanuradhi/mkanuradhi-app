@@ -18,13 +18,13 @@ const ActionLink = ({ href, label }: { href: string; label: string }) => (
     href={href}
     target="_blank"
     rel="noopener noreferrer"
-    className="d-grid text-decoration-none"
-    style={{ flex: '1 1 15rem', maxWidth: '20rem', minWidth: 0 }}
+    className="col-12 col-sm-auto d-grid text-decoration-none"
   >
     <motion.div whileHover="hover" className="d-grid">
       <GlowButton clrOne="#2a9d8f" clrTwo="#238A7D">
         {label}
         <motion.i
+          aria-hidden="true"
           className="bi bi-arrow-right ms-2"
           variants={{ hover: { x: 2 } }}
           transition={{ type: "spring", stiffness: 300 }}
@@ -39,10 +39,9 @@ const BookSampleFileSection: React.FC<BookSampleFileProps> = ({ sampleFileUrl, b
 
   return (
     <div
-      className="my-5 p-4 position-relative overflow-hidden"
+      className="my-5 p-4"
       style={{
         borderRadius: 16,
-        background: 'linear-gradient(135deg, rgba(42,157,143,0.08), rgba(212,163,115,0.08))',
         border: '2px solid transparent',
         backgroundImage:
           'linear-gradient(var(--bs-body-bg), var(--bs-body-bg)), linear-gradient(135deg, #2a9d8f, #d4a373)',
@@ -50,7 +49,7 @@ const BookSampleFileSection: React.FC<BookSampleFileProps> = ({ sampleFileUrl, b
         backgroundClip: 'padding-box, border-box',
       }}
     >
-      <div className="d-flex align-items-center justify-content-between flex-wrap gap-3">
+      <div className="d-flex align-items-center flex-wrap gap-3">
         <div className="d-flex align-items-center gap-3">
           <div
             className="d-flex align-items-center justify-content-center flex-shrink-0"
@@ -66,21 +65,17 @@ const BookSampleFileSection: React.FC<BookSampleFileProps> = ({ sampleFileUrl, b
           </div>
 
           <div>
-            <div className="display-6">
-              {t('sampleTitle')}
-            </div>
-            <div className="lead text-muted">
-              {t('sampleSubtitle')}
-            </div>
+            <div className="display-6">{t('sampleTitle')}</div>
+            <div className="lead text-muted">{t('sampleSubtitle')}</div>
           </div>
         </div>
 
-        <div className="d-flex flex-wrap justify-content-center justify-content-lg-end gap-3 w-100">
+        {/* flex-grow-1 takes the remaining space, so the buttons can align right */}
+        <div className="d-flex flex-grow-1 flex-wrap justify-content-center justify-content-sm-end gap-3">
           <ActionLink href={sampleFileUrl} label={t('viewSampleButtonLabel')} />
           {buyLink && <ActionLink href={buyLink} label={t('buyLinkButtonLabel')} />}
           {kindleLink && <ActionLink href={kindleLink} label={t('kindleLinkButtonLabel')} />}
         </div>
-
       </div>
     </div>
   );
